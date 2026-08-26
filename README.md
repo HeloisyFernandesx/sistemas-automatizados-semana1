@@ -1,4 +1,6 @@
 # Porta Automática - Semana 1
+Nome: Heloisy Aparecida Fernandes Pereria
+RA:82320268
 
 Trabalho: Sistemas Automatizados. A ideia aqui foi modelar o funcionamento de uma porta automática simples usando malha fechada.
 
