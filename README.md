@@ -11,6 +11,7 @@ Repositório das atividades da disciplina Sistemas Automatizados. Cada semana te
 | --- | --- | --- |
 | [Semana 1 — Porta automática](semana-01-porta-automatica/README.md) | Modelagem de uma porta automática com realimentação | Funcionamento, segurança, diagrama e testes básicos |
 | [Semana 2 — Estação de monitoramento](semana-02-sensores/README.md) | Protótipo simulado com Arduino Uno | Botão, LED, potenciômetro, DHT22 e testes integrados |
+| [Semana 3 — Aquisição documentada](semana-03-aquisicao/README.md) | Aquisição, escala e classificação de sinais | CSV, conversão percentual, estados, planilha e tendência |
 
 ## Estrutura
 
@@ -21,11 +22,20 @@ Repositório das atividades da disciplina Sistemas Automatizados. Cada semana te
 │   ├── README.md
 │   ├── porta-automatica.drawio
 │   └── porta-automatica.drawio.png
-└── semana-02-sensores/
+├── semana-02-sensores/
+│   ├── README.md
+│   ├── sketch.ino
+│   ├── diagram.json
+│   ├── libraries.txt
+│   ├── evidencias/
+│   └── testes/
+└── semana-03-aquisicao/
     ├── README.md
     ├── sketch.ino
     ├── diagram.json
     ├── libraries.txt
-    ├── evidencias/
+    ├── amostras.csv
+    ├── planilha-aquisicao.xlsx
+    ├── gerar_planilha.py
     └── testes/
 ```
