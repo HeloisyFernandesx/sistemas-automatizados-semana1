@@ -1,22 +1,24 @@
 #include <DHT.h>
 
 const int PINO_BOTAO = 2;
-const int PINO_LED = 8;
+const int PINO_LED_ALARME = 8;
 const int PINO_POT = A0;
 const int PINO_DHT = 4;
-const unsigned long INTERVALO_AMOSTRA_MS = 1000;
+const unsigned long INTERVALO_AMOSTRA_MS = 2000;
 
 DHT dht(PINO_DHT, DHT22);
+unsigned long amostra = 0;
 unsigned long ultimaAmostra = 0;
 
-const char* classificarEstado(int bruto, float temperaturaDht, float temperaturaEscalada) {
-  if (bruto < 0 || bruto > 1023 || isnan(temperaturaDht)) {
+const char* classificarEstado(int bruto, float percentual, float temperaturaDht) {
+  if (bruto < 0 || bruto > 1023 || isnan(temperaturaDht) ||
+      percentual < 0.0 || percentual > 100.0) {
     return "FALHA";
   }
-  if (temperaturaEscalada >= 85.0) {
+  if (percentual >= 85.0) {
     return "PERIGO";
   }
-  if (temperaturaEscalada >= 70.0) {
+  if (percentual >= 70.0) {
     return "ATENCAO";
   }
   return "NORMAL";
@@ -24,35 +26,46 @@ const char* classificarEstado(int bruto, float temperaturaDht, float temperatura
 
 void setup() {
   pinMode(PINO_BOTAO, INPUT_PULLUP);
-  pinMode(PINO_LED, OUTPUT);
+  pinMode(PINO_LED_ALARME, OUTPUT);
   Serial.begin(9600);
   dht.begin();
-  Serial.println("tempo_ms,botao,pot_bruto,dht22_C");
+  Serial.println("amostra,botao,bruto,pct,tempC,dht22_C,estado");
 }
 
 void loop() {
-  const bool pressionado = digitalRead(PINO_BOTAO) == LOW;
-  digitalWrite(PINO_LED, pressionado ? HIGH : LOW);
-
   const unsigned long agora = millis();
   if (agora - ultimaAmostra < INTERVALO_AMOSTRA_MS) {
     return;
   }
   ultimaAmostra = agora;
 
+  const bool botaoPressionado = digitalRead(PINO_BOTAO) == LOW;
   const int bruto = analogRead(PINO_POT);
+  const float percentual = 100.0 * bruto / 1023.0;
+  const float temperaturaEscalada = percentual;
   const float temperaturaDht = dht.readTemperature();
+  const char* estado = classificarEstado(bruto, percentual, temperaturaDht);
+  const bool falha = bruto < 0 || bruto > 1023 || isnan(temperaturaDht) ||
+                     percentual < 0.0 || percentual > 100.0;
 
-  Serial.print(agora);
+  // O LED sinaliza PERIGO e também uma falha de leitura.
+  digitalWrite(PINO_LED_ALARME, (percentual >= 85.0 || falha) ? HIGH : LOW);
+
+  Serial.print(amostra++);
   Serial.print(",");
-  Serial.print(pressionado ? 1 : 0);
+  Serial.print(botaoPressionado ? 1 : 0);
   Serial.print(",");
   Serial.print(bruto);
   Serial.print(",");
+  Serial.print(percentual, 2);
+  Serial.print(",");
+  Serial.print(temperaturaEscalada, 2);
+  Serial.print(",");
   if (isnan(temperaturaDht)) {
-    Serial.println("INVALIDA");
+    Serial.print("INVALIDA");
   } else {
     Serial.print(temperaturaDht, 1);
-    Serial.println();
   }
+  Serial.print(",");
+  Serial.println(estado);
 }

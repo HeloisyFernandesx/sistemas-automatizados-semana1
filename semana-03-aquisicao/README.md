@@ -6,47 +6,48 @@
 
 ## Objetivo
 
-Evoluir a estação da Semana 2 para adquirir e documentar sinais digitais e analógicos, converter a leitura do potenciômetro para uma escala de 0 a 100 °C, classificar o estado do processo e transferir amostras para uma planilha com gráfico de tendência.
+Continuar a estação da Semana 2 para ler os sinais digital e analógico, converter a leitura do potenciômetro para uma escala de 0 a 100 °C, classificar o processo e registrar as amostras em CSV e planilha.
 
 ## Classificação dos sinais
 
 | Elemento | Direção | Natureza | Papel |
 | --- | --- | --- | --- |
-| Pushbutton em D2 | Entrada | Digital discreta | Comando/estado. Com `INPUT_PULLUP`, liberado = HIGH e pressionado = LOW. |
+| Pushbutton em D2 | Entrada | Discreta | Comando/estado; pressionado = LOW elétrico e 1 no registro. |
 | Potenciômetro em A0 | Entrada | Analógica convertida pelo ADC | Variável bruta de 0 a 1023. |
-| DHT22 em D4 | Entrada | Digital codificada | Medição de temperatura e diagnóstico de falha. |
-| LED em D8 | Saída | Digital discreta | Acende enquanto o botão está pressionado. |
-| Temperatura escalada | Interno | Numérica derivada | Percentual da faixa analógica convertido para 0 a 100 °C. |
+| DHT22 em D4 | Entrada | Digital codificada | Temperatura/umidade; leitura inválida gera FALHA. |
+| LED em D8 | Saída | Discreta | Sinaliza PERIGO e FALHA. |
+| Percentual/temperatura escalada | Interno | Numérico derivado | Variável de 0 a 100, gerada pelo software. |
 
-## Conversão e estados
+## Cálculo e estados
 
-O potenciômetro representa a faixa de 0 a 100 °C. A conversão usada é `percentual = bruto × 100 / 1023`, e a temperatura escalada é igual ao percentual. A leitura independente do DHT22 também é registrada no CSV para comparar as medições.
+`percentual = bruto × 100 / 1023` e `temperatura escalada = percentual`. Assim, bruto 0, 512 e 1023 correspondem a 0%, aproximadamente 50,05% e 100%. A temperatura lida pelo DHT22 é registrada separadamente; ela não é a temperatura escalada do potenciômetro.
 
-| Condição | Estado |
+| Regra | Estado |
 | --- | --- |
-| Leitura analógica fora de 0–1023 ou temperatura do DHT22 inválida | FALHA |
-| Temperatura escalada ≥ 85 °C | PERIGO |
-| Temperatura escalada ≥ 70 °C e < 85 °C | ATENÇÃO |
-| Temperatura escalada ≥ 0 °C e < 70 °C | NORMAL |
+| Percentual fora de 0–100% ou DHT22 inválido | FALHA |
+| Percentual ≥ 85% | PERIGO |
+| Percentual ≥ 70% e < 85% | ATENÇÃO |
+| Percentual ≥ 0% e < 70% | NORMAL |
 
-A falha tem prioridade sobre os estados de processo. Os limites são os requisitos didáticos deste protótipo.
+A falha tem prioridade sobre os estados do processo. O LED acende em PERIGO ou FALHA; o botão é registrado independentemente do LED, conforme o exemplo integrado do gabarito. Os limites são requisitos didáticos do protótipo.
 
 ## Circuito e execução
 
-O circuito mantém as conexões da Semana 2. O botão está em D2, o LED com resistor de 220 Ω em D8, o potenciômetro em A0 e o DHT22 em D4. O arquivo `diagram.json` pode ser carregado em um projeto Arduino Uno no Wokwi. Adicione as bibliotecas `DHT sensor library` e `Adafruit Unified Sensor` pelo Library Manager.
+O circuito usa Arduino Uno, botão em D2 com `INPUT_PULLUP`, potenciômetro SIG em A0, LED em D8 com resistor de 220 Ω e DHT22 DATA em D4. Carregue `diagram.json` no Wokwi e instale `DHT sensor library` e `Adafruit Unified Sensor` pelo Library Manager.
 
-Inicie a simulação e abra o Monitor Serial em 9600 baud. O programa imprime o cabeçalho e, em seguida, uma linha CSV por segundo na ordem `tempo_ms,botao,pot_bruto,dht22_C`. Um botão pressionado é registrado como 1, liberado como 0. Se a leitura do DHT22 for inválida, o campo mostra `INVALIDA`. Copie as quatro colunas do Serial para as colunas A–D da planilha. As demais colunas são calculadas por fórmulas, incluindo corrente e tensão do modelo didático de 4–20 mA e 0–10 V.
+Abra o Monitor Serial a 9600 baud. O sketch imprime uma linha por amostra no formato `amostra,botao,bruto,pct,tempC,dht22_C,estado`. O intervalo é de 2 segundos para respeitar o tempo recomendado de leitura do DHT22. Se a leitura falhar, o campo aparece como `INVALIDA` e o estado como `FALHA`.
 
-Copie as linhas CSV do Monitor Serial para a aba **Amostras** da planilha. As colunas de conversão e estado têm fórmulas, e o gráfico acompanha a temperatura escalada ao longo do tempo.
+Na planilha, cole `amostra`, `botao` e `bruto` nas colunas A–C, e `dht22_C` na coluna F. Preserve as fórmulas das colunas D, E e G–I; elas recalculam percentual, temperatura escalada, corrente didática de 4–20 mA, tensão didática de 0–10 V e estado. O gráfico mostra temperatura escalada por amostra. Use pelo menos dez linhas coletadas no Wokwi para a evidência final.
 
-## Testes e evidências
+## Evidências
 
-- [Casos de teste e resultados esperados](testes/casos-de-teste.md)
-- [Amostras CSV demonstrativas](amostras.csv)
-- [Planilha com fórmulas e gráfico de tendência](planilha-aquisicao.xlsx)
-
-As linhas de `amostras.csv` são dados de exemplo calculados para demonstrar a planilha. Registre também amostras obtidas na execução do Wokwi para documentar a aquisição do seu circuito.
+- Projeto Wokwi: **link pendente** — publicar o circuito e colar aqui o URL público.
+- Google Planilhas: **link pendente** — importar `planilha-aquisicao.xlsx` para o Google Planilhas e colar aqui o URL compartilhável.
+- [Sketch Arduino](sketch.ino), [circuito Wokwi](diagram.json) e [bibliotecas](libraries.txt).
+- [Amostras de demonstração](amostras.csv) — dez exemplos calculados para ilustrar os estados; não são medições observadas no Wokwi.
+- [Planilha Excel com fórmulas e gráfico](planilha-aquisicao.xlsx).
+- [Casos de teste](testes/casos-de-teste.md) — resultados de hardware permanecem pendentes até executar a simulação.
 
 ## Limitações
 
-O percentual convertido para temperatura é uma escala de demonstração definida pelo exercício. Não representa uma calibração física do potenciômetro nem substitui o valor de temperatura medido pelo DHT22. A corrente e a tensão também são conversões didáticas calculadas em software, sem transmissor ou saída elétrica física.
+A escala 0–100 °C é uma correspondência didática aplicada ao potenciômetro, não uma calibração física. Corrente e tensão são calculadas em software; não há transmissor 4–20 mA ou saída analógica real. O Wokwi e a planilha não validam tolerância, ruído, proteção elétrica nem precisão metrológica do circuito físico.
