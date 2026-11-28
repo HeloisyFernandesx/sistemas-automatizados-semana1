@@ -14,7 +14,7 @@ Os cálculos usam o valor bruto do ADC de 10 bits do Arduino Uno (0 a 1023):
 | Temperatura escalada (°C) | `percentual` |
 | Corrente equivalente (mA) | `4 + 16 × percentual / 100` |
 | Tensão equivalente (V) | `10 × percentual / 100` |
-| Estado | FALHA se percentual < 0% ou > 100%; senão PERIGO ≥ 85%; ATENÇÃO ≥ 70%; NORMAL abaixo de 70% |
+| Estado | FALHA se DHT22 inválido ou percentual < 0%/>100%; senão PERIGO se DHT22 ≥ 40 °C ou percentual ≥ 85%; ATENÇÃO se DHT22 > 30 °C ou percentual ≥ 70%; NORMAL nos demais casos |
 
 A leitura do DHT22 é independente da temperatura escalada pelo potenciômetro. Se o DHT22 estiver inválido, o estado passa a FALHA, que tem prioridade.
 
@@ -48,8 +48,8 @@ Valores calculados para exemplificar a planilha; não são dez medições reais 
 | 100% | PERIGO | Limite superior válido |
 | 100.01% | FALHA | Acima da faixa válida |
 
-No ADC real, a leitura do potenciômetro fica entre 0 e 1023. Percentuais fora da faixa são casos de teste de software, não leituras físicas possíveis desse circuito.
+No ADC real, a leitura do potenciômetro fica entre 0 e 1023. Percentuais fora da faixa são casos de teste de software, não leituras físicas possíveis desse circuito. A falha tem prioridade sobre os estados de processo; PERIGO tem prioridade sobre ATENÇÃO.
 
 ## Reproduzir
 
-Use `amostras.csv` como CSV demonstrativo. Para registrar a aquisição real, copie do Monitor Serial `amostra`, `botao`, `bruto` e `dht22_C`; preserve as fórmulas para percentual, temperatura escalada, corrente, tensão e estado. Depois, substitua os exemplos por pelo menos dez amostras observadas no Wokwi.
+O arquivo `amostras.csv` contém dez linhas observadas no Monitor Serial do Wokwi. O arquivo `planilha-aquisicao.xlsx` importa essas amostras, aplica fórmulas para percentual, temperatura escalada, corrente, tensão e estado, e apresenta um gráfico temporal. A aba **Limites e testes** registra os resultados pendentes da reexecução da versão atualizada do sketch.

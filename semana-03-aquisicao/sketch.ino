@@ -15,12 +15,8 @@ const char* classificarEstado(int bruto, float percentual, float temperaturaDht)
       percentual < 0.0 || percentual > 100.0) {
     return "FALHA";
   }
-  if (percentual >= 85.0) {
-    return "PERIGO";
-  }
-  if (percentual >= 70.0) {
-    return "ATENCAO";
-  }
+  if (temperaturaDht >= 40.0 || percentual >= 85.0) return "PERIGO";
+  if (temperaturaDht > 30.0 || percentual >= 70.0) return "ATENCAO";
   return "NORMAL";
 }
 
@@ -48,8 +44,10 @@ void loop() {
   const bool falha = bruto < 0 || bruto > 1023 || isnan(temperaturaDht) ||
                      percentual < 0.0 || percentual > 100.0;
 
-  // O LED sinaliza PERIGO e também uma falha de leitura.
-  digitalWrite(PINO_LED_ALARME, (percentual >= 85.0 || falha) ? HIGH : LOW);
+  // Mantém o comando direto do botão e também sinaliza PERIGO/FALHA.
+  const bool alarme = temperaturaDht >= 40.0 || percentual >= 85.0;
+  digitalWrite(PINO_LED_ALARME,
+               (botaoPressionado || alarme || falha) ? HIGH : LOW);
 
   Serial.print(amostra++);
   Serial.print(",");

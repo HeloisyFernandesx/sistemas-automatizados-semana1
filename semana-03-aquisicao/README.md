@@ -25,11 +25,11 @@ Continuar a estação da Semana 2 para ler os sinais digital e analógico, conve
 | Regra | Estado |
 | --- | --- |
 | Percentual fora de 0–100% ou DHT22 inválido | FALHA |
-| Percentual ≥ 85% | PERIGO |
-| Percentual ≥ 70% e < 85% | ATENÇÃO |
-| Percentual ≥ 0% e < 70% | NORMAL |
+| DHT22 ≥ 40 °C ou percentual ≥ 85% | PERIGO |
+| DHT22 > 30 °C ou percentual ≥ 70% | ATENÇÃO |
+| Demais leituras válidas | NORMAL |
 
-A falha tem prioridade sobre os estados do processo. O LED acende em PERIGO ou FALHA; o botão é registrado independentemente do LED, conforme o exemplo integrado do gabarito. Os limites são requisitos didáticos do protótipo.
+A falha tem prioridade sobre os estados do processo; PERIGO tem prioridade sobre ATENÇÃO. O LED responde diretamente ao botão e também acende em PERIGO ou FALHA. Os limites são requisitos didáticos do protótipo.
 
 ## Circuito e execução
 
@@ -43,9 +43,9 @@ Na planilha, cole `amostra`, `botao` e `bruto` nas colunas A–C, e `dht22_C` na
 
 - Projeto Wokwi: [abrir simulação pública](https://wokwi.com/projects/481891177501012993).
 - [Sketch Arduino](sketch.ino), [circuito Wokwi](diagram.json) e [bibliotecas](libraries.txt).
-- [Amostras de demonstração](amostras.csv) — dez exemplos calculados para ilustrar os estados; não são medições observadas no Wokwi.
-- [Planilha de aquisição em Markdown](planilha-aquisicao.md), [arquivo Excel com fórmulas e gráfico](planilha-aquisicao.xlsx) e [amostras CSV](amostras.csv).
-- [Casos de teste](testes/casos-de-teste.md) — compilação e leituras de bruto 200 e 870, além do botão pressionado, observadas no Wokwi; demais casos pendentes.
+- [Amostras CSV](amostras.csv) — dez linhas observadas no Monitor Serial da simulação Wokwi; a tabela de casos indica o que ainda precisa ser reexecutado após a correção integrada.
+- [Planilha Excel](planilha-aquisicao.xlsx), com fórmulas, gráfico de tendência e aba de limites/casos; [versão em Markdown](planilha-aquisicao.md) para consulta rápida.
+- [Casos de teste](testes/casos-de-teste.md) — limites do potenciômetro e botão observados; falha do DHT22, limites térmicos após a última correção e conferência visual do LED ainda pendentes.
 
 ## Limitações
 
