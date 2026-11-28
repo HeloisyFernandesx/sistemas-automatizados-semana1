@@ -42,10 +42,9 @@ Na planilha, cole `amostra`, `botao` e `bruto` nas colunas A–C, e `dht22_C` na
 ## Evidências
 
 - Projeto Wokwi: [abrir simulação pública](https://wokwi.com/projects/481891177501012993).
-- Google Planilhas: **link pendente** — importar `planilha-aquisicao.xlsx` para o Google Planilhas e colar aqui o URL compartilhável.
 - [Sketch Arduino](sketch.ino), [circuito Wokwi](diagram.json) e [bibliotecas](libraries.txt).
 - [Amostras de demonstração](amostras.csv) — dez exemplos calculados para ilustrar os estados; não são medições observadas no Wokwi.
-- [Planilha Excel com fórmulas e gráfico](planilha-aquisicao.xlsx).
+- [Planilha de aquisição em Markdown](planilha-aquisicao.md), [arquivo Excel com fórmulas e gráfico](planilha-aquisicao.xlsx) e [amostras CSV](amostras.csv).
 - [Casos de teste](testes/casos-de-teste.md) — resultados de hardware permanecem pendentes até executar a simulação.
 
 ## Limitações
