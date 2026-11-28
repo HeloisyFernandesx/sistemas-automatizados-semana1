@@ -12,10 +12,10 @@ Configuração: Arduino Uno, Monitor Serial a 9600 baud, botão em D2, potenciô
 | A6 | Liberado | 717 | 25 °C | 70,09%, ATENÇÃO | Observado: 70,09%, ATENÇÃO. |
 | A7 | Liberado | 869 | 25 °C | 84,95%, ATENÇÃO | Observado: 84,95%, ATENÇÃO. |
 | A8 | Liberado | 870 | 25 °C | 85,04%, PERIGO, LED aceso | Observado: 85,04%, PERIGO; LED aceso na simulação. |
-| A9 | Liberado | 800 | DHT22 inválido | FALHA, prioridade sobre os demais estados, LED aceso | Pendente: falta executar a condição inválida do DHT22 no Wokwi. |
+| A9 | Liberado | 200 | DHT22 inválido | FALHA, prioridade sobre os demais estados, LED aceso | Observado no Wokwi ao desconectar temporariamente o fio DATA do DHT22: campo INVALIDA, estado FALHA e LED aceso. A amostra 0 mostrou 0,0,200,19.55,19.55,INVALIDA,FALHA. O fio foi reconectado e a leitura voltou a NORMAL. |
 | T4 | Liberado | 200 | 35 °C | ATENÇÃO | Observado após reiniciar o sketch atualizado: 35,0 °C, ATENCAO. |
 | T5 | Liberado | 200 | 45 °C | PERIGO, LED aceso | Observado após reiniciar o sketch atualizado: 45,0 °C, PERIGO; LED aceso na simulação. |
 
 O código classifica primeiro a validade. Depois, PERIGO tem prioridade sobre ATENÇÃO: DHT22 ≥ 40 °C ou percentual ≥ 85%; ATENÇÃO quando DHT22 > 30 °C ou percentual ≥ 70%; NORMAL nos demais casos válidos. Os valores 716/717 e 869/870 testam imediatamente abaixo e acima dos limites percentuais.
 
-As amostras recentes de 35 °C e 45 °C após reiniciar o sketch atualizado foram acrescentadas ao CSV. O contador de amostras volta a zero após reiniciar a simulação; por isso existem sequências de números repetidas. A falha do DHT22 continua pendente.
+As amostras recentes de 35 °C, 45 °C e a falha do DHT22 foram observadas no Monitor Serial e adicionadas ao CSV. O contador volta a zero após reiniciar a simulação, por isso há números repetidos entre execuções. O circuito foi restaurado ao final, com o fio DATA conectado.
