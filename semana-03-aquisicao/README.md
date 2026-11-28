@@ -45,7 +45,7 @@ Na planilha, cole `amostra`, `botao` e `bruto` nas colunas A–C, e `dht22_C` na
 - [Sketch Arduino](sketch.ino), [circuito Wokwi](diagram.json) e [bibliotecas](libraries.txt).
 - [Amostras de demonstração](amostras.csv) — dez exemplos calculados para ilustrar os estados; não são medições observadas no Wokwi.
 - [Planilha de aquisição em Markdown](planilha-aquisicao.md), [arquivo Excel com fórmulas e gráfico](planilha-aquisicao.xlsx) e [amostras CSV](amostras.csv).
-- [Casos de teste](testes/casos-de-teste.md) — resultados de hardware permanecem pendentes até executar a simulação.
+- [Casos de teste](testes/casos-de-teste.md) — compilação e leituras de bruto 200 e 870, além do botão pressionado, observadas no Wokwi; demais casos pendentes.
 
 ## Limitações
 
