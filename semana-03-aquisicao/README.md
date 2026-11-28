@@ -15,7 +15,7 @@ Continuar a estação da Semana 2 para ler os sinais digital e analógico, conve
 | Pushbutton em D2 | Entrada | Discreta | Comando/estado; pressionado = LOW elétrico e 1 no registro. |
 | Potenciômetro em A0 | Entrada | Analógica convertida pelo ADC | Variável bruta de 0 a 1023. |
 | DHT22 em D4 | Entrada | Digital codificada | Temperatura/umidade; leitura inválida gera FALHA. |
-| LED em D8 | Saída | Discreta | Sinaliza PERIGO e FALHA. |
+| LED em D8 | Saída | Discreta | Sinaliza comando do botão, PERIGO e FALHA. |
 | Percentual/temperatura escalada | Interno | Numérico derivado | Variável de 0 a 100, gerada pelo software. |
 
 ## Cálculo e estados
@@ -43,9 +43,9 @@ Na planilha, cole `amostra`, `botao` e `bruto` nas colunas A–C, e `dht22_C` na
 
 - Projeto Wokwi: [abrir simulação pública](https://wokwi.com/projects/481891177501012993).
 - [Sketch Arduino](sketch.ino), [circuito Wokwi](diagram.json) e [bibliotecas](libraries.txt).
-- [Amostras CSV](amostras.csv) — dez linhas observadas no Monitor Serial da simulação Wokwi; a tabela de casos indica o que ainda precisa ser reexecutado após a correção integrada.
+- [Amostras CSV](amostras.csv) — inclui leituras da execução inicial e os casos recentes de 35 °C e 45 °C após reiniciar o sketch corrigido.
 - [Planilha Excel](planilha-aquisicao.xlsx), com fórmulas, gráfico de tendência e aba de limites/casos; [versão em Markdown](planilha-aquisicao.md) para consulta rápida.
-- [Casos de teste](testes/casos-de-teste.md) — limites do potenciômetro e botão observados; falha do DHT22, limites térmicos após a última correção e conferência visual do LED ainda pendentes.
+- [Casos de teste](testes/casos-de-teste.md) — limites percentuais, botão e temperaturas de 35 °C/45 °C observados; a falha do DHT22 ainda precisa ser simulada.
 
 ## Limitações
 
