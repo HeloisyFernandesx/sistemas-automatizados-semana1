@@ -43,9 +43,9 @@ Na planilha, cole `amostra`, `botao` e `bruto` nas colunas A–C, e `dht22_C` na
 
 - Projeto Wokwi: [abrir simulação pública](https://wokwi.com/projects/481891177501012993).
 - [Sketch Arduino](sketch.ino), [circuito Wokwi](diagram.json) e [bibliotecas](libraries.txt).
-- [Amostras CSV](amostras.csv) — inclui leituras da execução inicial e os casos recentes de 35 °C e 45 °C após reiniciar o sketch corrigido.
+- [Amostras CSV](amostras.csv) — contém as leituras observadas de 35 °C, 45 °C e da falha do DHT22. Para o teste de falha, o fio DATA foi desconectado temporariamente e depois reconectado.
 - [Planilha Excel](planilha-aquisicao.xlsx), com fórmulas, gráfico de tendência e aba de limites/casos; [versão em Markdown](planilha-aquisicao.md) para consulta rápida.
-- [Casos de teste](testes/casos-de-teste.md) — limites percentuais, botão e temperaturas de 35 °C/45 °C observados; a falha do DHT22 ainda precisa ser simulada.
+- [Casos de teste](testes/casos-de-teste.md) — contém limites percentuais, botão, temperaturas de 35 °C/45 °C e falha do DHT22 observados.
 
 ## Limitações
 
